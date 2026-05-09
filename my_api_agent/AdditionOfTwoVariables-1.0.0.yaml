@@ -1,0 +1,75 @@
+openapi: 3.0.0
+info:
+  title: Addition of Two Variables
+  description: This is a simple API for Addition of Two Variables
+  contact:
+    email: test@your-company.com
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.0
+servers:
+- url: http://localhost:8085/mysbapp/
+  description: Addition of Two Variables
+tags:
+- name: developers
+  description: Operations available to regular developers
+paths:
+  /add:
+    post:
+      tags:
+      - developers
+      summary: adds two numbers
+      description: adds two numbers
+      operationId: addTwoNumbers
+      requestBody:
+        description: Request for add two numbers operation
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddTwoNumbersRequest"
+      responses:
+        "201":
+          description: addition is performed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdditionResult"
+        "400":
+          description: "invalid input, object invalid"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/inline_response_400"
+components:
+  schemas:
+    AddTwoNumbersRequest:
+      required:
+      - number_1
+      - number_2
+      type: object
+      properties:
+        number_1:
+          type: integer
+          format: int64
+          example: 1
+        number_2:
+          type: integer
+          format: int64
+          example: 2
+    AdditionResult:
+      required:
+      - result
+      type: object
+      properties:
+        result:
+          type: integer
+          description: sum of number_1 and number_2
+          format: int64
+          example: 3
+    inline_response_400:
+      type: object
+      properties:
+        message:
+          type: string
+          example: number_1 and number_2 are required
