@@ -57,7 +57,7 @@ GOOGLE_GENAI_USE_VERTEXAI=false
 
 ### 5. Start the Addition API
 
-Make sure your Addition Spring Boot API is running on port `8081`:
+Make sure your Addition Spring Boot API is running on port `8085`:
 
 ```bash
 cd your_addition_api_project
